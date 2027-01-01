@@ -1,422 +1,815 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>جرين أمازون | إدارة النقل المبرد والأسطول</title>
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#064e3b">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="جرين أمازون">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #064e3b;
-      --primary-light: #047857;
-      --accent: #d97706;
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --danger: #dc2626;
-      --border: #e5e7eb;
-    }
-    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 3px solid var(--accent);
-      position: sticky; top: 0; z-index: 100;
-    }
-    header h1 { margin: 0; font-size: 1.15rem; font-weight: 800; }
-    nav {
-      display: flex; gap: 6px; overflow-x: auto;
-      background: #022c22; padding: 8px 12px;
-    }
-    nav button {
-      background: transparent; color: #d1fae5; border: none;
-      padding: 8px 14px; border-radius: 8px; cursor: pointer;
-      font-weight: 600; white-space: nowrap; font-size: 0.9rem;
-    }
-    nav button.active { background: var(--accent); color: #fff; }
-    main { padding: 16px; max-width: 1100px; margin: auto; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .card {
-      background: var(--card); border-radius: 12px; padding: 16px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05); border: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-    .kpi-title { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
-    .kpi-val { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
-    h2 { margin-top: 0; font-size: 1.1rem; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    form.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; align-items: end; }
-    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: #374151; }
-    input, select {
-      width: 100%; padding: 8px 10px; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 0.9rem; background: #fff;
-    }
-    .btn {
-      background: var(--primary); color: #fff; border: none; padding: 9px 16px;
-      border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.9rem;
-    }
-    .btn-accent { background: var(--accent); }
-    .btn-danger { background: var(--danger); padding: 5px 10px; font-size: 0.8rem; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 10px 8px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { background: #ecfdf5; color: var(--primary); font-weight: 700; }
-    .badge-ok { background: #d1fae5; color: #065f46; padding: 2px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; }
-    .badge-warn { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; }
-    .section { display: none; }
-    .section.active { display: block; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0f4c5c" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="جرين أمازون" />
+<title>جرين أمازون | إدارة أسطول النقل الثقيل</title>
+<style>
+  :root {
+    --bg: #f3f5f7;
+    --surface: #ffffff;
+    --ink: #16202a;
+    --muted: #5a6978;
+    --primary: #0f4c5c;
+    --primary-2: #1b6b7e;
+    --accent: #d97706;
+    --ok: #15803d;
+    --warn: #b45309;
+    --err: #b91c1c;
+    --line: #d9e1e8;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), #092c36);
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+  header h1 { margin: 0; font-size: 16px; }
+  header small { opacity: .85; display: block; font-size: 11px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button, select, input, textarea {
+    font: inherit;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+  }
+  button {
+    cursor: pointer;
+    background: var(--primary-2);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+  }
+  button:active { transform: scale(0.98); }
+  button.secondary { background: #e6ecf1; color: var(--ink); }
+  button.accent { background: var(--accent); color: #fff; }
+  button.danger { background: var(--err); color: #fff; }
+  button.sm { padding: 5px 9px; font-size: 12px; }
+
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 10px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    position: sticky;
+    top: 64px;
+    z-index: 20;
+  }
+  nav button {
+    background: #f1f5f9;
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 8px 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  nav button.active {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  main { max-width: 1320px; margin: 14px auto; padding: 0 12px 40px; }
+  section.tab { display: none; }
+  section.tab.active { display: block; }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+  .kpi .label { font-size: 11px; color: var(--muted); }
+  .kpi .val { font-size: 19px; font-weight: 700; margin-top: 4px; color: var(--primary); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .card h2, .card h3 { margin: 0 0 10px; font-size: 15px; color: var(--primary); }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+  .full { grid-column: 1 / -1; }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 520px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px; text-align: right; vertical-align: top; }
+  th { background: #f8fafc; color: var(--muted); font-weight: 700; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .b-ok { background: #dcfce7; color: var(--ok); }
+  .b-warn { background: #fef3c7; color: var(--warn); }
+  .b-err { background: #fee2e2; color: var(--err); }
+  .b-info { background: #e0f2fe; color: #0369a1; }
+
+  .alert {
+    padding: 9px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    border-right: 4px solid;
+  }
+  .alert-err { background: #fef2f2; border-color: var(--err); color: var(--err); }
+  .alert-warn { background: #fffbeb; border-color: var(--warn); color: var(--warn); }
+  .alert-ok { background: #f0fdf4; border-color: var(--ok); color: var(--ok); }
+
+  .role-bar { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-size: 11px; }
+  .muted { color: var(--muted); font-size: 11px; }
+  .flex-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+</style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>جرين أمازون | إدارة النقل المبرد</h1>
-      <small style="color:#a7f3d0;">متابعة الشاحنات • الرحلات • المصاريف • الوقود</small>
+
+<header>
+  <div>
+    <h1>جرين أمازون | إدارة النقل الثقيل</h1>
+    <small>تتبع الأسطول • الرحلات • المصروفات • العهد • الحسابات</small>
+  </div>
+  <div class="toolbar">
+    <div class="role-bar">
+      <select id="roleSelect" aria-label="الدور">
+        <option value="مدير النظام">مدير النظام</option>
+        <option value="مدير التشغيل">مدير التشغيل</option>
+        <option value="منسق الحركة">منسق الحركة</option>
+        <option value="مسؤول الأسطول/الصيانة">مسؤول الأسطول/الصيانة</option>
+        <option value="مسؤول مالي">مسؤول مالي</option>
+        <option value="محاسب عام">محاسب عام</option>
+        <option value="السائق/مدخل مصروفات">السائق/مدخل مصروفات</option>
+        <option value="مدير/مراجع">مدير/مراجع</option>
+      </select>
     </div>
-    <button class="btn btn-accent" onclick="exportCSV()">تصدير CSV</button>
-  </header>
+    <button type="button" class="secondary sm" id="btnExportJson">JSON</button>
+    <label class="secondary sm" style="flex-direction:row;align-items:center;cursor:pointer;padding:5px 9px;color:#16202a;border-radius:7px;">
+      استيراد
+      <input type="file" id="importJsonInput" accept=".json" style="display:none" />
+    </label>
+    <button type="button" class="accent sm" id="btnExportCsv">تصدير CSV</button>
+    <button type="button" class="danger sm" id="btnReset">تهيئة</button>
+  </div>
+</header>
 
-  <nav>
-    <button class="active" onclick="showTab('dashboard', this)">لوحة التحكم</button>
-    <button onclick="showTab('fleet', this)">الأسطول والمبردات</button>
-    <button onclick="showTab('trips', this)">الرحلات والحمولات</button>
-    <button onclick="showTab('expenses', this)">المصاريف (داخل/خارج مصر)</button>
-    <button onclick="showTab('fuel', this)">مراقبة الوقود</button>
-    <button onclick="showTab('rates', this)">أسعار الصرف</button>
-  </nav>
+<nav id="navTabs">
+  <button type="button" class="active" data-tab="dashboard">لوحة المعلومات</button>
+  <button type="button" data-tab="master">العملاء والسائقون</button>
+  <button type="button" data-tab="fleet">الأسطول والربط</button>
+  <button type="button" data-tab="trips">الرحلات والحمولات</button>
+  <button type="button" data-tab="expenses">المصروفات والعهد</button>
+  <button type="button" data-tab="billing">الفواتير والتحصيل</button>
+  <button type="button" data-tab="maintenance">الصيانة والوقود</button>
+  <button type="button" data-tab="accounting">الحسابات وأسعار الصرف</button>
+  <button type="button" data-tab="audit">سجل التدقيق</button>
+</nav>
 
-  <main>
-    <!-- Dashboard -->
-    <section id="dashboard" class="section active">
-      <div class="grid">
-        <div class="card"><div class="kpi-title">عدد الشاحنات المسجلة</div><div class="kpi-val" id="kpi-trucks">0</div></div>
-        <div class="card"><div class="kpi-title">إجمالي الإيرادات (ج.م)</div><div class="kpi-val" id="kpi-rev">0</div></div>
-        <div class="card"><div class="kpi-title">إجمالي المصاريف (ج.م)</div><div class="kpi-val" id="kpi-exp" style="color:var(--danger)">0</div></div>
-        <div class="card"><div class="kpi-title">صافي الربح (ج.م)</div><div class="kpi-val" id="kpi-net">0</div></div>
+<main>
+  <section id="tab-dashboard" class="tab active">
+    <div class="kpis" id="kpiGrid"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>ملخص حالة الأسطول</h3>
+        <div id="fleetSummary"></div>
       </div>
       <div class="card">
-        <h2>تنبيهات الوقود السريعة</h2>
-        <div id="fuel-alerts">لا توجد تنبيهات حالياً.</div>
+        <h3>تنبيهات الصيانة والوثائق والميزانية</h3>
+        <div id="alertsList"></div>
       </div>
-    </section>
+    </div>
+    <div class="card">
+      <h3>ربحية الرحلات وحالتها</h3>
+      <div class="table-wrap"><table><thead><tr>
+        <th>الرحلة</th><th>العميل</th><th>المسار</th><th>الحالة</th>
+        <th>الإيراد (EGP)</th><th>المصروفات</th><th>العهدة</th><th>الربح</th><th>الهامش %</th>
+      </tr></thead><tbody id="dashTripsBody"></tbody></table></div>
+    </div>
+  </section>
 
-    <!-- Fleet -->
-    <section id="fleet" class="section">
+  <section id="tab-master" class="tab">
+    <div class="grid-2">
       <div class="card">
-        <h2>إضافة شاحنة ومبرد</h2>
-        <form class="row" onsubmit="addTruck(event)">
-          <div><label>رقم اللوحة</label><input id="t-plate" required placeholder="مثال: س ع ص 1234"></div>
-          <div><label>الموديل / النوع</label><input id="t-model" required placeholder="مثال: Mercedes Actros 1845"></div>
-          <div><label>وحدة التبريد</label><input id="t-reefer" required placeholder="مثال: Thermo King"></div>
-          <div><label>اسم السائق</label><input id="t-driver" required placeholder="اسم السائق"></div>
-          <div><button class="btn" type="submit">حفظ الشاحنة</button></div>
+        <h2>تعريف عميل</h2>
+        <form id="customerForm" class="form-grid">
+          <label>الكود<input name="code" required placeholder="CUS-01" /></label>
+          <label>الاسم القانوني<input name="name" required placeholder="شركة الخليج" /></label>
+          <label>النوع<select name="type"><option>شركة</option><option>فرد</option><option>وكيل</option></select></label>
+          <label>العملة<select name="currency"><option>EGP</option><option>SAR</option><option>USD</option><option>YER</option></select></label>
+          <label>حد الائتمان<input name="creditLimit" type="number" step="0.01" value="500000" /></label>
+          <label>الاستحقاق (يوم)<input name="dueDays" type="number" value="30" /></label>
+          <label class="full">ملاحظات<input name="notes" placeholder="الفروع أو الاتصال" /></label>
+          <div class="full"><button type="submit">حفظ العميل</button></div>
         </form>
       </div>
-      <div class="card table-wrap">
-        <h2>الأسطول المسجل</h2>
-        <table>
-          <thead><tr><th>رقم اللوحة</th><th>الموديل</th><th>المبرد</th><th>السائق</th><th>إجراء</th></tr></thead>
-          <tbody id="fleet-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Trips -->
-    <section id="trips" class="section">
       <div class="card">
-        <h2>تسجيل رحلة / حمولة جديدة</h2>
-        <form class="row" onsubmit="addTrip(event)">
-          <div><label>الشاحنة</label><select id="tr-truck" required></select></div>
-          <div><label>الوجهة</label><input id="tr-dest" required placeholder="مثال: الأردن / دبي"></div>
-          <div><label>نوع الحمولة</label><input id="tr-cargo" required placeholder="مثال: خضار / فاكهة"></div>
-          <div><label>الإيراد</label><input id="tr-rev" type="number" step="0.01" required></div>
-          <div><label>العملة</label>
-            <select id="tr-cur">
-              <option value="EGP">EGP</option><option value="USD">USD</option>
-              <option value="SAR">SAR</option><option value="JOD">JOD</option>
-              <option value="AED">AED</option><option value="LYD">LYD</option>
-            </select>
-          </div>
-          <div><label>التاريخ</label><input id="tr-date" type="date" required></div>
-          <div><button class="btn" type="submit">إضافة الرحلة</button></div>
+        <h2>تعريف سائق</h2>
+        <form id="driverForm" class="form-grid">
+          <label>الكود<input name="code" required placeholder="DRV-01" /></label>
+          <label>الاسم<input name="name" required placeholder="محمود حسن" /></label>
+          <label>رقم الرخصة/الجواز<input name="licenseNo" required placeholder="DL-9988" /></label>
+          <label>انتهاء الوثيقة<input name="licenseExpiry" type="date" required /></label>
+          <label>الأجر<select name="payModel"><option>راتب شهري</option><option>أجر رحلة</option><option>بالكيلومتر</option></select></label>
+          <label>الحالة<select name="status"><option>متاح</option><option>موقوف</option></select></label>
+          <div class="full"><button type="submit">حفظ السائق</button></div>
         </form>
       </div>
-      <div class="card table-wrap">
-        <h2>سجل الرحلات والحمولات</h2>
-        <table>
-          <thead><tr><th>التاريخ</th><th>الشاحنة</th><th>الوجهة</th><th>الحمولة</th><th>الإيراد</th><th>المعادل (ج.م)</th><th>إجراء</th></tr></thead>
-          <tbody id="trips-tbody"></tbody>
-        </table>
-      </div>
-    </section>
+    </div>
+    <div class="card">
+      <h3>العملاء</h3>
+      <div class="table-wrap"><table><thead><tr><th>الكود</th><th>الاسم</th><th>النوع</th><th>العملة</th><th>الائتمان</th><th>الاستحقاق</th></tr></thead><tbody id="customersBody"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>السائقون</h3>
+      <div class="table-wrap"><table><thead><tr><th>الكود</th><th>الاسم</th><th>الرخصة</th><th>الانتهاء</th><th>الأجر</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="driversBody"></tbody></table></div>
+    </div>
+  </section>
 
-    <!-- Expenses -->
-    <section id="expenses" class="section">
+  <section id="tab-fleet" class="tab">
+    <div class="grid-2">
       <div class="card">
-        <h2>تسجيل مصروف (داخل / خارج مصر)</h2>
-        <form class="row" onsubmit="addExpense(event)">
-          <div><label>الشاحنة</label><select id="ex-truck" required></select></div>
-          <div><label>النطاق</label><select id="ex-scope"><option value="داخل مصر">داخل مصر</option><option value="خارج مصر">خارج مصر</option></select></div>
-          <div><label>البند</label><input id="ex-item" required placeholder="كارتة / صيانة / عهدة"></div>
-          <div><label>المبلغ</label><input id="ex-amt" type="number" step="0.01" required></div>
-          <div><label>العملة</label>
-            <select id="ex-cur">
-              <option value="EGP">EGP</option><option value="USD">USD</option>
-              <option value="SAR">SAR</option><option value="JOD">JOD</option>
-              <option value="AED">AED</option><option value="LYD">LYD</option>
-            </select>
-          </div>
-          <div><label>التاريخ</label><input id="ex-date" type="date" required></div>
-          <div><button class="btn" type="submit">إضافة المصروف</button></div>
+        <h2>إضافة رأس جر</h2>
+        <form id="tractorForm" class="form-grid">
+          <label>الكود<input name="code" required placeholder="TRC-01" /></label>
+          <label>اللوحة<input name="plate" required placeholder="م ص ر 4411" /></label>
+          <label>الموديل<input name="model" placeholder="Actros 1848" /></label>
+          <label>العداد (كم)<input name="odometer" type="number" required value="120000" /></label>
+          <label>انتهاء الترخيص<input name="docExpiry" type="date" required /></label>
+          <label>الحالة<select name="status"><option>متاح</option><option>في صيانة</option><option>موقوف</option></select></label>
+          <div class="full"><button type="submit">إضافة رأس جر</button></div>
         </form>
       </div>
-      <div class="card table-wrap">
-        <h2>سجل المصاريف</h2>
-        <table>
-          <thead><tr><th>التاريخ</th><th>الشاحنة</th><th>النطاق</th><th>البند</th><th>المبلغ</th><th>المعادل (ج.م)</th><th>إجراء</th></tr></thead>
-          <tbody id="exp-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Fuel -->
-    <section id="fuel" class="section">
       <div class="card">
-        <h2>تسجيل تفويلة وقود</h2>
-        <form class="row" onsubmit="addFuel(event)">
-          <div><label>الشاحنة</label><select id="fl-truck" required></select></div>
-          <div><label>المسافة المقطوعة (كم)</label><input id="fl-km" type="number" step="1" required></div>
-          <div><label>الكمية (لتر)</label><input id="fl-liters" type="number" step="0.1" required></div>
-          <div><label>التكلفة (ج.م)</label><input id="fl-cost" type="number" step="0.01" required></div>
-          <div><label>الحد الطبيعي (لتر/100كم)</label><input id="fl-limit" type="number" value="38" step="0.5" required></div>
-          <div><label>التاريخ</label><input id="fl-date" type="date" required></div>
-          <div><button class="btn" type="submit">تسجيل الوقود</button></div>
+        <h2>إضافة ملحق / براد</h2>
+        <form id="trailerForm" class="form-grid">
+          <label>الكود<input name="code" required placeholder="TRL-01" /></label>
+          <label>النوع<select name="type"><option>براد</option><option>مقطورة</option><option>ستارة</option><option>سطحة</option><option>صهريج</option><option>حاوية</option></select></label>
+          <label>اللوحة<input name="plate" required placeholder="ب ر د 8822" /></label>
+          <label>انتهاء الترخيص<input name="docExpiry" type="date" required /></label>
+          <label>الحالة<select name="status"><option>متاح</option><option>في صيانة</option><option>موقوف</option></select></label>
+          <div class="full"><button type="submit">إضافة ملحق</button></div>
         </form>
       </div>
-      <div class="card table-wrap">
-        <h2>تحليل استهلاك الوقود</h2>
-        <table>
-          <thead><tr><th>التاريخ</th><th>الشاحنة</th><th>المسافة (كم)</th><th>اللترات</th><th>المعدل (لتر/100كم)</th><th>الحالة</th><th>إجراء</th></tr></thead>
-          <tbody id="fuel-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Exchange Rates -->
-    <section id="rates" class="section">
+    </div>
+    <div class="card">
+      <h2>حركة ربط مؤرخة</h2>
+      <form id="assignmentForm" class="form-grid">
+        <label>رأس الجر<select name="tractorId" id="assignTractor" required></select></label>
+        <label>الملحق<select name="trailerId" id="assignTrailer" required></select></label>
+        <label>السائق<select name="driverId" id="assignDriver" required></select></label>
+        <label>العداد<input name="odometer" type="number" required /></label>
+        <label>الموقع<input name="location" value="ميناء السويس" /></label>
+        <label>المعتمد<input name="approvedBy" value="مدير التشغيل" /></label>
+        <div class="full"><button type="submit">تسجيل الربط</button></div>
+      </form>
+    </div>
+    <div class="grid-2">
       <div class="card">
-        <h2>أسعار الصرف مقابل الجنيه المصري (EGP)</h2>
-        <div class="row" id="rates-form"></div>
-        <br>
-        <button class="btn" onclick="saveRates()">حفظ أسعار الصرف</button>
+        <h3>رؤوس الجر</h3>
+        <div class="table-wrap"><table><thead><tr><th>الكود</th><th>اللوحة</th><th>العداد</th><th>الوثيقة</th><th>الحالة</th><th>ملاحظات</th></tr></thead><tbody id="tractorsBody"></tbody></table></div>
       </div>
-    </section>
-  </main>
+      <div class="card">
+        <h3>الملحقات</h3>
+        <div class="table-wrap"><table><thead><tr><th>الكود</th><th>النوع</th><th>اللوحة</th><th>الوثيقة</th><th>الحالة</th></tr></thead><tbody id="trailersBody"></tbody></table></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>سجل الربط</h3>
+      <div class="table-wrap"><table><thead><tr><th>الوقت</th><th>الرأس</th><th>الملحق</th><th>السائق</th><th>العداد</th><th>الموقع</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="assignmentsBody"></tbody></table></div>
+    </div>
+  </section>
 
-  <script>
-    const DB_KEY = 'green_amazon_fleet_v1';
-    let state = JSON.parse(localStorage.getItem(DB_KEY)) || {
-      trucks: [],
-      trips: [],
-      expenses: [],
-      fuel: [],
-      rates: { EGP: 1, USD: 50, SAR: 13.3, JOD: 70.5, AED: 13.6, LYD: 10.2 }
-    };
+  <section id="tab-trips" class="tab">
+    <div class="card">
+      <h2>إنشاء رحلة جديدة</h2>
+      <form id="tripForm" class="form-grid">
+        <label>رقم الرحلة<input name="code" required placeholder="TRP-2027-01" /></label>
+        <label>أمر النقل<input name="orderNo" required placeholder="ORD-101" /></label>
+        <label>العميل<select name="customerId" id="tripCustomer" required></select></label>
+        <label>الحمولة<input name="cargo" required placeholder="خضار مبردة / 22 طن" /></label>
+        <label>خط السير<input name="route" required value="مصر ← السعودية ← اليمن ← السعودية ← مصر" /></label>
+        <label>البداية<input name="startDate" type="date" required /></label>
+        <label>النهاية<input name="endDate" type="date" required /></label>
+        <label>رأس الجر<select name="tractorId" id="tripTractor" required></select></label>
+        <label>الملحق<select name="trailerId" id="tripTrailer" required></select></label>
+        <label>السائق<select name="driverId" id="tripDriver" required></select></label>
+        <label>عداد البداية<input name="startOdo" type="number" required /></label>
+        <label>الإيراد<input name="revenue" type="number" step="0.01" required value="120000" /></label>
+        <label>العملة<select name="currency"><option>EGP</option><option>SAR</option><option>USD</option><option>YER</option></select></label>
+        <label>الميزانية (EGP)<input name="budget" type="number" step="0.01" required value="75000" /></label>
+        <label>عهدة السائق (EGP)<input name="advance" type="number" step="0.01" value="15000" /></label>
+        <div class="full"><button type="submit">حجز موارد الرحلة واعتمادها</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h3>سجل الرحلات</h3>
+      <div class="table-wrap"><table><thead><tr><th>الرحلة</th><th>العميل</th><th>المسار</th><th>التشكيل</th><th>الفترة</th><th>الإيراد</th><th>الميزانية</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="tripsBody"></tbody></table></div>
+    </div>
+  </section>
 
-    function save() {
-      localStorage.setItem(DB_KEY, JSON.stringify(state));
-      render();
-    }
+  <section id="tab-expenses" class="tab">
+    <div class="card">
+      <h2>تسجيل مصروف رحلة</h2>
+      <form id="expenseForm" class="form-grid">
+        <label>الرحلة<select name="tripId" id="expTrip" required></select></label>
+        <label>المرحلة/الدولة<input name="leg" placeholder="السعودية" /></label>
+        <label>البند<select name="category">
+          <option>وقود/سولار</option><option>مبيت وإعاشة</option><option>طرق وعبارات وموانئ</option>
+          <option>صيانة طارئة</option><option>إطارات وزيوت</option><option>تحميل وتنزيل</option>
+          <option>رسوم حدود وتصاريح</option><option>أجور وبدلات السائق</option><option>أخرى</option>
+        </select></label>
+        <label>القيمة<input name="amount" type="number" step="0.01" required /></label>
+        <label>العملة<select name="currency" id="expCurr"><option>EGP</option><option>SAR</option><option>USD</option><option>YER</option></select></label>
+        <label>سعر الصرف إلى EGP<input name="rate" id="expRate" type="number" step="0.0001" value="1" required /></label>
+        <label>المصدر<select name="source"><option>عهدة السائق</option><option>الشركة</option></select></label>
+        <label>الإيصال<input name="receipt" placeholder="REC-01" /></label>
+        <div class="full"><button type="submit">حفظ المصروف</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h3>المصروفات المسجلة</h3>
+      <div class="table-wrap"><table><thead><tr><th>الرحلة</th><th>المرحلة</th><th>البند</th><th>القيمة</th><th>العملة</th><th>EGP</th><th>المصدر</th></tr></thead><tbody id="expensesBody"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>تسوية عهد السائقين</h3>
+      <div class="table-wrap"><table><thead><tr><th>الرحلة</th><th>السائق</th><th>العهدة</th><th>المنصرف</th><th>الفرق</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="settlementsBody"></tbody></table></div>
+    </div>
+  </section>
 
-    function showTab(id, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-    }
+  <section id="tab-billing" class="tab">
+    <div class="card">
+      <h2>إصدار فاتورة عميل</h2>
+      <form id="invoiceForm" class="form-grid">
+        <label>الرحلة<select name="tripId" id="invTrip" required></select></label>
+        <label>رقم الفاتورة<input name="invNo" required placeholder="INV-2027-01" /></label>
+        <label>الضريبة %<input name="taxPct" type="number" step="0.01" value="0" /></label>
+        <label>الاستحقاق<input name="dueDate" type="date" required /></label>
+        <div class="full"><button type="submit">إصدار الفاتورة</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>تسجيل تحصيل</h2>
+      <form id="receiptForm" class="form-grid">
+        <label>الفاتورة<select name="invId" id="recInv" required></select></label>
+        <label>المبلغ (EGP)<input name="amount" type="number" step="0.01" required /></label>
+        <label>الحساب<select name="account"><option>البنك الأهلي - EGP</option><option>خزينة الفرع</option><option>حساب دولاري/ريال</option></select></label>
+        <label>رقم السند<input name="ref" placeholder="RCV-01" /></label>
+        <div class="full"><button type="submit">حفظ التحصيل</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h3>الفواتير والأرصدة</h3>
+      <div class="table-wrap"><table><thead><tr><th>الفاتورة</th><th>الرحلة</th><th>العميل</th><th>الإجمالي</th><th>المحصّل</th><th>المتبقي</th><th>الاستحقاق</th><th>الحالة</th></tr></thead><tbody id="invoicesBody"></tbody></table></div>
+    </div>
+  </section>
 
-    function toEGP(amt, cur) {
-      return Number(amt) * (Number(state.rates[cur]) || 1);
-    }
+  <section id="tab-maintenance" class="tab">
+    <div class="grid-2">
+      <div class="card">
+        <h2>أمر صيانة</h2>
+        <form id="maintForm" class="form-grid">
+          <label>الأصل<select name="assetType"><option value="tractor">رأس جر</option><option value="trailer">ملحق</option></select></label>
+          <label>الكود<input name="assetCode" required placeholder="TRC-01" /></label>
+          <label>النوع<select name="kind"><option>وقائية</option><option>دورية</option><option>طارئة</option></select></label>
+          <label>التكلفة<input name="cost" type="number" step="0.01" required /></label>
+          <label>التوقف (يوم)<input name="downtime" type="number" value="1" /></label>
+          <label>الوصف<input name="desc" placeholder="فرامل / زيت" /></label>
+          <div class="full"><button type="submit">فتح أمر صيانة</button></div>
+        </form>
+      </div>
+      <div class="card">
+        <h2>تسجيل وقود</h2>
+        <form id="fuelForm" class="form-grid">
+          <label>الرحلة<select name="tripId" id="fuelTrip" required></select></label>
+          <label>اللترات<input name="liters" type="number" step="0.01" required /></label>
+          <label>سعر اللتر<input name="price" type="number" step="0.01" required /></label>
+          <label>العداد (كم)<input name="odo" type="number" required /></label>
+          <label>المحطة<input name="station" placeholder="السعودية" /></label>
+          <div class="full"><button type="submit">حفظ الوقود</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="card">
+      <h3>أوامر الصيانة</h3>
+      <div class="table-wrap"><table><thead><tr><th>الأصل</th><th>النوع</th><th>التكلفة</th><th>التوقف</th><th>الوصف</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="maintBody"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>سجل الوقود</h3>
+      <div class="table-wrap"><table><thead><tr><th>الرحلة</th><th>اللترات</th><th>السعر</th><th>الإجمالي</th><th>العداد</th><th>المحطة</th></tr></thead><tbody id="fuelBody"></tbody></table></div>
+    </div>
+  </section>
 
-    function addTruck(e) {
-      e.preventDefault();
-      state.trucks.push({
-        id: Date.now(),
-        plate: document.getElementById('t-plate').value.trim(),
-        model: document.getElementById('t-model').value.trim(),
-        reefer: document.getElementById('t-reefer').value.trim(),
-        driver: document.getElementById('t-driver').value.trim()
-      });
-      e.target.reset();
-      save();
-    }
+  <section id="tab-accounting" class="tab">
+    <div class="card">
+      <h2>أسعار الصرف المعتمدة (مقابل EGP)</h2>
+      <div class="flex-row" id="ratesBar"></div>
+    </div>
+    <div class="card">
+      <h3>القيود اليومية</h3>
+      <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>المرجع</th><th>البيان</th><th>مدين</th><th>دائن</th><th>المستخدم</th></tr></thead><tbody id="journalBody"></tbody></table></div>
+    </div>
+  </section>
 
-    function delItem(list, id) {
-      state[list] = state[list].filter(x => x.id !== id);
-      save();
-    }
+  <section id="tab-audit" class="tab">
+    <div class="card">
+      <h2>سجل التدقيق</h2>
+      <div class="table-wrap"><table><thead><tr><th>الوقت</th><th>الدور</th><th>الإجراء</th><th>التفاصيل</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+    </div>
+  </section>
+</main>
 
-    function addTrip(e) {
-      e.preventDefault();
-      state.trips.push({
-        id: Date.now(),
-        truck: document.getElementById('tr-truck').value,
-        dest: document.getElementById('tr-dest').value.trim(),
-        cargo: document.getElementById('tr-cargo').value.trim(),
-        rev: Number(document.getElementById('tr-rev').value),
-        cur: document.getElementById('tr-cur').value,
-        date: document.getElementById('tr-date').value
-      });
-      e.target.reset();
-      save();
-    }
-
-    function addExpense(e) {
-      e.preventDefault();
-      state.expenses.push({
-        id: Date.now(),
-        truck: document.getElementById('ex-truck').value,
-        scope: document.getElementById('ex-scope').value,
-        item: document.getElementById('ex-item').value.trim(),
-        amt: Number(document.getElementById('ex-amt').value),
-        cur: document.getElementById('ex-cur').value,
-        date: document.getElementById('ex-date').value
-      });
-      e.target.reset();
-      save();
-    }
-
-    function addFuel(e) {
-      e.preventDefault();
-      const km = Number(document.getElementById('fl-km').value);
-      const liters = Number(document.getElementById('fl-liters').value);
-      const limit = Number(document.getElementById('fl-limit').value);
-      const rate = km > 0 ? (liters / km) * 100 : 0;
-      state.fuel.push({
-        id: Date.now(),
-        truck: document.getElementById('fl-truck').value,
-        km, liters,
-        cost: Number(document.getElementById('fl-cost').value),
-        rate: Number(rate.toFixed(1)),
-        limit,
-        date: document.getElementById('fl-date').value
-      });
-      e.target.reset();
-      save();
-    }
-
-    function saveRates() {
-      Object.keys(state.rates).forEach(cur => {
-        if (cur !== 'EGP') {
-          state.rates[cur] = Number(document.getElementById('rate-' + cur).value) || 1;
-        }
-      });
-      save();
-      alert('تم تحديث أسعار الصرف بنجاح');
-    }
-
-  function exportCSV() {
-  const headers = [
-    '\u0627\u0644\u0646\u0648\u0639',
-    '\u0627\u0644\u062a\u0627\u0631\u064a\u062e',
-    '\u0627\u0644\u0634\u0627\u062d\u0646\u0629',
-    '\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644',
-    '\u0627\u0644\u0645\u0628\u0644\u063a',
-    '\u0627\u0644\u0639\u0645\u0644\u0629',
-    '\u0627\u0644\u0645\u0639\u0627\u062f\u0644 \u062c.\u0645'
-  ];
-  const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-  const rows = [headers.map(esc).join(',')];
-
-  (state.trips || []).forEach(t => rows.push([
-    'Trip', t.date, t.truck, ${t.dest || ''} - ${t.cargo || ''}, t.rev, t.cur,
-    typeof toEGP === 'function' ? toEGP(t.rev, t.cur) : t.rev
-  ].map(esc).join(',')));
-
-  (state.expenses || []).forEach(x => rows.push([
-    Expense (${x.scope || ''}), x.date, x.truck, x.item, x.amt, x.cur,
-    typeof toEGP === 'function' ? toEGP(x.amt, x.cur) : x.amt
-  ].map(esc).join(',')));
-
-  (state.fuel || []).forEach(f => rows.push([
-    'Fuel', f.date, f.truck, ${f.liters || ''} L / ${f.km || ''} km, f.cost, 'EGP', f.cost
-  ].map(esc).join(',')));
-
-  const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'green_amazon_report.csv';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
+<script>
+// إزالة أي Service Worker قديم عالق يسبب توقف التبويبات على الموبايل
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(regs => {
+    regs.forEach(reg => reg.unregister());
+  }).catch(() => {});
 }
-    function render() {
-      const opts = state.trucks.map(t => `<option value="${t.plate}">${t.plate} (${t.driver})</option>`).join('');
-      ['tr-truck', 'ex-truck', 'fl-truck'].forEach(id => {
-        const el = document.getElementById(id);
-        el.innerHTML = opts || '<option value="">أضف شاحنة أولاً</option>';
-      });
 
-      document.getElementById('fleet-tbody').innerHTML = state.trucks.map(t => `
-        <tr><td>${t.plate}</td><td>${t.model}</td><td>${t.reefer}</td><td>${t.driver}</td>
-        <td><button class="btn btn-danger" onclick="delItem('trucks',${t.id})">حذف</button></td></tr>`).join('');
+const STORAGE_KEY = 'green_amazon_fleet_v2';
+const DEFAULT_RATES = { EGP: 1, SAR: 13.1, USD: 49.2, YER: 0.02 };
 
-      let totalRev = 0;
-      document.getElementById('trips-tbody').innerHTML = state.trips.map(t => {
-        const egp = toEGP(t.rev, t.cur); totalRev += egp;
-        return `<tr><td>${t.date}</td><td>${t.truck}</td><td>${t.dest}</td><td>${t.cargo}</td>
-        <td>${t.rev} ${t.cur}</td><td>${egp.toLocaleString()}</td>
-        <td><button class="btn btn-danger" onclick="delItem('trips',${t.id})">حذف</button></td></tr>`;
-      }).join('');
+const SEED = {
+  role: 'مدير النظام',
+  rates: { ...DEFAULT_RATES },
+  customers: [
+    { id: 'c1', code: 'CUS-01', name: 'شركة النيل للتصدير', type: 'شركة', currency: 'EGP', creditLimit: 1500000, dueDays: 30, notes: 'القاهرة' }
+  ],
+  drivers: [
+    { id: 'd1', code: 'DRV-01', name: 'أحمد منصور', licenseNo: 'LIC-4421', licenseExpiry: '2027-11-30', payModel: 'أجر رحلة', status: 'متاح' }
+  ],
+  tractors: [
+    { id: 't1', code: 'TRC-01', plate: 'م ص ر 1234', model: 'Actros 1848', odometer: 210000, docExpiry: '2027-09-01', status: 'متاح' }
+  ],
+  trailers: [
+    { id: 'tr1', code: 'TRL-01', type: 'براد', plate: 'ب ر د 901', docExpiry: '2027-10-15', status: 'متاح' }
+  ],
+  assignments: [], trips: [], expenses: [], settlements: [],
+  invoices: [], receipts: [], maintenance: [], fuel: [], journal: [], audit: []
+};
 
-      let totalExp = 0;
-      document.getElementById('exp-tbody').innerHTML = state.expenses.map(x => {
-        const egp = toEGP(x.amt, x.cur); totalExp += egp;
-        return `<tr><td>${x.date}</td><td>${x.truck}</td><td>${x.scope}</td><td>${x.item}</td>
-        <td>${x.amt} ${x.cur}</td><td>${egp.toLocaleString()}</td>
-        <td><button class="btn btn-danger" onclick="delItem('expenses',${x.id})">حذف</button></td></tr>`;
-      }).join('');
+let db = loadDB();
 
-      const alerts = [];
-      document.getElementById('fuel-tbody').innerHTML = state.fuel.map(f => {
-        totalExp += f.cost;
-        const high = f.rate > f.limit;
-        if (high) alerts.push(`تنبيه: الشاحنة <b>${f.truck}</b> سجلت استهلاك مرتفع (${f.rate} لتر/100كم) بتاريخ ${f.date}`);
-        return `<tr><td>${f.date}</td><td>${f.truck}</td><td>${f.km}</td><td>${f.liters}</td><td>${f.rate}</td>
-        <td>${high ? '<span class="badge-warn">مرتفع</span>' : '<span class="badge-ok">طبيعي</span>'}</td>
-        <td><button class="btn btn-danger" onclick="delItem('fuel',${f.id})">حذف</button></td></tr>`;
-      }).join('');
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? { ...SEED, ...JSON.parse(raw) } : JSON.parse(JSON.stringify(SEED));
+  } catch {
+    return JSON.parse(JSON.stringify(SEED));
+  }
+}
+function saveDB() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  renderAll();
+}
+function audit(action, details) {
+  db.audit.unshift({ time: new Date().toLocaleString('ar-EG'), role: db.role, action, details });
+}
+function postJournal(ref, desc, debit, credit) {
+  db.journal.unshift({ date: new Date().toISOString().slice(0,10), ref, desc, debit: +debit.toFixed(2), credit: +credit.toFixed(2), user: db.role });
+}
+function can(action) {
+  const r = db.role;
+  if (r === 'مدير النظام' || r === 'مدير التشغيل') return true;
+  if (r === 'مدير/مراجع') return false;
+  if (action === 'finance' && !['مسؤول مالي','محاسب عام'].includes(r)) return false;
+  if (action === 'fleet' && !['مسؤول الأسطول/الصيانة','منسق الحركة'].includes(r)) return false;
+  return true;
+}
+function guard(action) {
+  if (!can(action)) { alert('الصلاحية الحالية لا تسمح بهذا الإجراء.'); return false; }
+  return true;
+}
 
-      document.getElementById('kpi-trucks').textContent = state.trucks.length;
-      document.getElementById('kpi-rev').textContent = totalRev.toLocaleString();
-      document.getElementById('kpi-exp').textContent = totalExp.toLocaleString();
-      document.getElementById('kpi-net').textContent = (totalRev - totalExp).toLocaleString();
-      document.getElementById('fuel-alerts').innerHTML = alerts.length ? alerts.join('<br>') : 'لا توجد تنبيهات استهلاك مرتفع حالياً.';
+// التبديل المضمون بين التبويبات
+function showTab(tabName) {
+  document.querySelectorAll('#navTabs button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tabName);
+  });
+  document.querySelectorAll('section.tab').forEach(s => {
+    s.classList.toggle('active', s.id === 'tab-' + tabName);
+  });
+}
 
-      document.getElementById('rates-form').innerHTML = Object.keys(state.rates).filter(c => c !== 'EGP').map(c => `
-        <div><label>1 ${c} = ؟ EGP</label><input id="rate-${c}" type="number" step="0.01" value="${state.rates[c]}"></div>`).join('');
-    }
+document.querySelectorAll('#navTabs button').forEach(btn => {
+  btn.addEventListener('click', () => showTab(btn.dataset.tab));
+});
 
-    render();
+document.getElementById('roleSelect').addEventListener('change', e => {
+  db.role = e.target.value; audit('تبديل الدور', db.role); saveDB();
+});
+document.getElementById('expCurr').addEventListener('change', e => {
+  document.getElementById('expRate').value = db.rates[e.target.value] || 1;
+});
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(console.error);
-      });
-    }
-  </script>
+function assetEligibility(item, kind) {
+  const issues = [];
+  const today = new Date().toISOString().slice(0,10);
+  if (item.status === 'في صيانة') issues.push('صيانة مفتوحة');
+  if (item.status === 'موقوف') issues.push('موقوف');
+  if (item.docExpiry && item.docExpiry < today) issues.push('وثيقة منتهية');
+  const activeTrip = db.trips.find(t => ['محجوز','في رحلة'].includes(t.status) &&
+    ((kind==='tractor' && t.tractorId===item.id) || (kind==='trailer' && t.trailerId===item.id) || (kind==='driver' && t.driverId===item.id)));
+  if (activeTrip) issues.push('في الرحلة ' + activeTrip.code);
+  return issues;
+}
+
+document.getElementById('customerForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!guard('master')) return;
+  const f = new FormData(e.target);
+  db.customers.push({ id:'c'+Date.now(), code:f.get('code'), name:f.get('name'), type:f.get('type'), currency:f.get('currency'), creditLimit:+f.get('creditLimit')||0, dueDays:+f.get('dueDays')||30, notes:f.get('notes') });
+  audit('إضافة عميل', f.get('name')); e.target.reset(); saveDB();
+});
+document.getElementById('driverForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!guard('master')) return;
+  const f = new FormData(e.target);
+  db.drivers.push({ id:'d'+Date.now(), code:f.get('code'), name:f.get('name'), licenseNo:f.get('licenseNo'), licenseExpiry:f.get('licenseExpiry'), payModel:f.get('payModel'), status:f.get('status') });
+  audit('إضافة سائق', f.get('name')); e.target.reset(); saveDB();
+});
+document.getElementById('tractorForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!guard('fleet')) return;
+  const f = new FormData(e.target);
+  db.tractors.push({ id:'t'+Date.now(), code:f.get('code'), plate:f.get('plate'), model:f.get('model'), odometer:+f.get('odometer'), docExpiry:f.get('docExpiry'), status:f.get('status') });
+  audit('إضافة رأس جر', f.get('code')); e.target.reset(); saveDB();
+});
+document.getElementById('trailerForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!guard('fleet')) return;
+  const f = new FormData(e.target);
+  db.trailers.push({ id:'tr'+Date.now(), code:f.get('code'), type:f.get('type'), plate:f.get('plate'), docExpiry:f.get('docExpiry'), status:f.get('status') });
+  audit('إضافة ملحق', f.get('code')); e.target.reset(); saveDB();
+});
+document.getElementById('assignmentForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!guard('fleet')) return;
+  const f = new FormData(e.target);
+  const t = db.tractors.find(x=>x.id===f.get('tractorId'));
+  const tr = db.trailers.find(x=>x.id===f.get('trailerId'));
+  const d = db.drivers.find(x=>x.id===f.get('driverId'));
+  if (!t || !tr || !d) return alert('اختر الأصول أولاً');
+  const blockers = [...assetEligibility(t,'tractor'), ...assetEligibility(tr,'trailer'), ...assetEligibility(d,'driver')];
+  if (blockers.length) return alert('تعذر الربط:\n- ' + blockers.join('\n- '));
+  db.assignments.unshift({ id:'a'+Date.now(), time:new Date().toLocaleString('ar-EG'), tractorId:t.id, trailerId:tr.id, driverId:d.id, odometer:+f.get('odometer'), location:f.get('location'), approvedBy:f.get('approvedBy'), active:true });
+  audit('ربط تشكيل', `${t.code}+${tr.code}`); e.target.reset(); saveDB();
+});
+document.getElementById('tripForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!guard('fleet')) return;
+  const f = new FormData(e.target);
+  const t = db.tractors.find(x=>x.id===f.get('tractorId'));
+  const tr = db.trailers.find(x=>x.id===f.get('trailerId'));
+  const d = db.drivers.find(x=>x.id===f.get('driverId'));
+  const blockers = [...assetEligibility(t,'tractor'), ...assetEligibility(tr,'trailer'), ...assetEligibility(d,'driver')];
+  if (blockers.length) return alert('منع التخصيص المتعارض:\n- ' + blockers.join('\n- '));
+  const curr = f.get('currency'), rev = +f.get('revenue'), revEGP = rev * (db.rates[curr]||1), adv = +f.get('advance')||0;
+  const trip = {
+    id:'tp'+Date.now(), code:f.get('code'), orderNo:f.get('orderNo'), customerId:f.get('customerId'),
+    cargo:f.get('cargo'), route:f.get('route'), startDate:f.get('startDate'), endDate:f.get('endDate'),
+    tractorId:t.id, trailerId:tr.id, driverId:d.id, startOdo:+f.get('startOdo'), endOdo:null,
+    revenue:rev, currency:curr, revenueEGP:revEGP, budget:+f.get('budget'), advance:adv, status:'محجوز', cancelReason:''
+  };
+  db.trips.unshift(trip);
+  t.status = 'محجوز'; tr.status = 'محجوز'; d.status = 'محجوز';
+  if (adv > 0) {
+    db.settlements.push({ id:'s'+Date.now(), tripId:trip.id, driverId:d.id, advance:adv, spentFromAdvance:0, settled:false });
+    postJournal(trip.code, 'صرف عهدة ' + d.name, adv, adv);
+  }
+  audit('إنشاء رحلة', trip.code); e.target.reset(); saveDB();
+});
+document.getElementById('expenseForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!guard('finance')) return;
+  const f = new FormData(e.target);
+  const trip = db.trips.find(x=>x.id===f.get('tripId')); if (!trip) return;
+  const amt = +f.get('amount'), rate = +f.get('rate')||1, egp = amt*rate;
+  db.expenses.unshift({ id:'e'+Date.now(), tripId:trip.id, leg:f.get('leg'), category:f.get('category'), amount:amt, currency:f.get('currency'), rate, egp, source:f.get('source'), receipt:f.get('receipt') });
+  if (f.get('source')==='عهدة السائق') {
+    const st = db.settlements.find(s=>s.tripId===trip.id);
+    if (st) st.spentFromAdvance += egp;
+  }
+  postJournal(trip.code, 'مصروف ' + f.get('category'), egp, egp);
+  audit('تسجيل مصروف', `${trip.code} ${egp.toFixed(0)} EGP`); e.target.reset(); saveDB();
+});
+document.getElementById('invoiceForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!guard('finance')) return;
+  const f = new FormData(e.target);
+  const trip = db.trips.find(x=>x.id===f.get('tripId')); if (!trip) return;
+  const total = trip.revenueEGP * (1 + (+f.get('taxPct')||0)/100);
+  db.invoices.unshift({ id:'i'+Date.now(), invNo:f.get('invNo'), tripId:trip.id, customerId:trip.customerId, total, paid:0, dueDate:f.get('dueDate'), status:'مستحقة' });
+  postJournal(f.get('invNo'), 'فاتورة ' + trip.code, total, total);
+  audit('إصدار فاتورة', f.get('invNo')); e.target.reset(); saveDB();
+});
+document.getElementById('receiptForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!guard('finance')) return;
+  const f = new FormData(e.target);
+  const inv = db.invoices.find(x=>x.id===f.get('invId')); if (!inv) return;
+  const amt = +f.get('amount');
+  inv.paid += amt; inv.status = inv.paid >= inv.total ? 'محصلة بالكامل' : 'تحصيل جزئي';
+  db.receipts.unshift({ id:'r'+Date.now(), invId:inv.id, amount:amt, account:f.get('account'), ref:f.get('ref') });
+  postJournal(f.get('ref')||inv.invNo, 'تحصيل ' + f.get('account'), amt, amt);
+  audit('تحصيل', `${inv.invNo} ${amt}`); e.target.reset(); saveDB();
+});
+document.getElementById('maintForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!guard('fleet')) return;
+  const f = new FormData(e.target);
+  const type = f.get('assetType'), code = f.get('assetCode'), cost = +f.get('cost');
+  db.maintenance.unshift({ id:'m'+Date.now(), assetType:type, assetCode:code, kind:f.get('kind'), cost, downtime:+f.get('downtime')||0, desc:f.get('desc'), open:true });
+  const asset = (type==='tractor'?db.tractors:db.trailers).find(x=>x.code===code);
+  if (asset) asset.status = 'في صيانة';
+  postJournal(code, 'صيانة ' + f.get('kind'), cost, cost);
+  audit('فتح صيانة', code); e.target.reset(); saveDB();
+});
+document.getElementById('fuelForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!guard('fleet')) return;
+  const f = new FormData(e.target);
+  const trip = db.trips.find(x=>x.id===f.get('tripId')); if (!trip) return;
+  const liters = +f.get('liters'), price = +f.get('price'), total = liters*price, odo = +f.get('odo');
+  db.fuel.unshift({ id:'f'+Date.now(), tripId:trip.id, liters, price, total, odo, station:f.get('station') });
+  db.expenses.unshift({ id:'e'+Date.now(), tripId:trip.id, leg:f.get('station'), category:'وقود/سولار', amount:total, currency:'EGP', rate:1, egp:total, source:'الشركة', receipt:'FUEL' });
+  postJournal(trip.code, `وقود ${liters}L`, total, total);
+  audit('تسجيل وقود', `${trip.code} ${liters}L`); e.target.reset(); saveDB();
+});
+
+window.toggleDriverStatus = id => {
+  const d = db.drivers.find(x=>x.id===id); if (!d) return;
+  d.status = d.status==='متاح'?'موقوف':'متاح'; saveDB();
+};
+window.detachAssignment = id => {
+  const a = db.assignments.find(x=>x.id===id); if (!a) return;
+  a.active = false; saveDB();
+};
+window.setTripStatus = (id, next) => {
+  const trip = db.trips.find(x=>x.id===id); if (!trip) return;
+  const t = db.tractors.find(x=>x.id===trip.tractorId);
+  const tr = db.trailers.find(x=>x.id===trip.trailerId);
+  const d = db.drivers.find(x=>x.id===trip.driverId);
+  if (next==='في رحلة') {
+    trip.status='في رحلة'; if(t) t.status='في رحلة'; if(tr) tr.status='في رحلة'; if(d) d.status='في رحلة';
+  } else if (next==='منتهية') {
+    const endOdo = +prompt('أدخل عداد النهاية (>= '+trip.startOdo+'):', trip.startOdo+1000);
+    if (!endOdo || endOdo<trip.startOdo) return alert('عداد غير صالح');
+    trip.endOdo=endOdo; trip.status='منتهية';
+    if(t){ t.odometer=endOdo; if(t.status!=='في صيانة') t.status='متاح'; }
+    if(tr && tr.status!=='في صيانة') tr.status='متاح';
+    if(d && d.status!=='موقوف') d.status='متاح';
+  } else if (next==='ملغاة') {
+    const reason = prompt('سبب الإلغاء:'); if (!reason) return;
+    trip.status='ملغاة'; trip.cancelReason=reason;
+    if(t && t.status!=='في صيانة') t.status='متاح';
+    if(tr && tr.status!=='في صيانة') tr.status='متاح';
+    if(d && d.status!=='موقوف') d.status='متاح';
+  }
+  audit('تحديث رحلة', `${trip.code} -> ${next}`); saveDB();
+};
+window.settleAdvance = id => {
+  if (!guard('finance')) return;
+  const s = db.settlements.find(x=>x.id===id); if (!s) return;
+  s.settled = true; saveDB();
+};
+window.closeMaintenance = id => {
+  const m = db.maintenance.find(x=>x.id===id); if (!m) return;
+  m.open = false;
+  const asset = (m.assetType==='tractor'?db.tractors:db.trailers).find(x=>x.code===m.assetCode);
+  if (asset && asset.status==='في صيانة') asset.status='متاح';
+  saveDB();
+};
+window.updateRate = (k, v) => { db.rates[k] = +v || 1; saveDB(); };
+
+function tripExp(id) { return db.expenses.filter(e=>e.tripId===id).reduce((s,e)=>s+e.egp,0); }
+function badge(st) {
+  if (['متاح','منتهية','محصلة بالكامل'].includes(st)) return `<span class="badge b-ok">${st}</span>`;
+  if (['محجوز','في رحلة','تحصيل جزئي','مستحقة'].includes(st)) return `<span class="badge b-info">${st}</span>`;
+  return `<span class="badge b-err">${st}</span>`;
+}
+function fillSelect(id, list, fn) {
+  const el = document.getElementById(id); if (!el) return;
+  const cur = el.value;
+  el.innerHTML = list.map(x=>`<option value="${x.id}">${fn(x)}</option>`).join('');
+  if (list.some(x=>x.id===cur)) el.value = cur;
+}
+
+function renderAll() {
+  document.getElementById('roleSelect').value = db.role;
+  const rev = db.trips.filter(t=>t.status!=='ملغاة').reduce((s,t)=>s+t.revenueEGP,0);
+  const exp = db.expenses.reduce((s,e)=>s+e.egp,0);
+  const due = db.invoices.reduce((s,i)=>s+Math.max(0,i.total-i.paid),0);
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi"><div class="label">الرحلات</div><div class="val">${db.trips.length}</div></div>
+    <div class="kpi"><div class="label">الإيرادات (EGP)</div><div class="val">${rev.toLocaleString()}</div></div>
+    <div class="kpi"><div class="label">المصروفات (EGP)</div><div class="val">${exp.toLocaleString()}</div></div>
+    <div class="kpi"><div class="label">الربح (EGP)</div><div class="val">${(rev-exp).toLocaleString()}</div></div>
+    <div class="kpi"><div class="label">مستحقات العملاء</div><div class="val">${due.toLocaleString()}</div></div>
+  `;
+  document.getElementById('fleetSummary').innerHTML = `رؤوس الجر: <b>${db.tractors.length}</b> | الملحقات: <b>${db.trailers.length}</b> | السائقون: <b>${db.drivers.length}</b> | العملاء: <b>${db.customers.length}</b>`;
+  const today = new Date().toISOString().slice(0,10);
+  const alerts = [];
+  db.drivers.forEach(d => { if(d.licenseExpiry<today) alerts.push(`<div class="alert alert-err">رخصة منتهية: ${d.name}</div>`); });
+  db.tractors.forEach(t => { if(t.docExpiry<today) alerts.push(`<div class="alert alert-warn">وثيقة منتهية: ${t.code}</div>`); });
+  document.getElementById('alertsList').innerHTML = alerts.join('') || '<div class="alert alert-ok">لا توجد تنبيهات حالية.</div>';
+
+  document.getElementById('dashTripsBody').innerHTML = db.trips.map(t => {
+    const c = db.customers.find(x=>x.id===t.customerId)?.name || '-';
+    const e = tripExp(t.id), p = t.revenueEGP - e;
+    return `<tr><td class="mono">${t.code}</td><td>${c}</td><td>${t.route}</td><td>${badge(t.status)}</td><td>${t.revenueEGP.toLocaleString()}</td><td>${e.toLocaleString()}</td><td>${t.advance.toLocaleString()}</td><td><b>${p.toLocaleString()}</b></td><td>${t.revenueEGP?((p/t.revenueEGP)*100).toFixed(1):'0'}%</td></tr>`;
+  }).join('') || '<tr><td colspan="9" class="muted">لا توجد رحلات بعد.</td></tr>';
+
+  document.getElementById('customersBody').innerHTML = db.customers.map(c=>`<tr><td>${c.code}</td><td>${c.name}</td><td>${c.type}</td><td>${c.currency}</td><td>${c.creditLimit.toLocaleString()}</td><td>${c.dueDays} يوم</td></tr>`).join('');
+  document.getElementById('driversBody').innerHTML = db.drivers.map(d=>`<tr><td>${d.code}</td><td>${d.name}</td><td>${d.licenseNo}</td><td>${d.licenseExpiry}</td><td>${d.payModel}</td><td>${badge(d.status)}</td><td><button type="button" class="secondary sm" onclick="toggleDriverStatus('${d.id}')">تبديل</button></td></tr>`).join('');
+  document.getElementById('tractorsBody').innerHTML = db.tractors.map(t=>`<tr><td>${t.code}</td><td>${t.plate}</td><td>${t.odometer.toLocaleString()}</td><td>${t.docExpiry}</td><td>${badge(t.status)}</td><td class="muted">${assetEligibility(t,'tractor').join('، ')||'صالح'}</td></tr>`).join('');
+  document.getElementById('trailersBody').innerHTML = db.trailers.map(t=>`<tr><td>${t.code}</td><td>${t.type}</td><td>${t.plate}</td><td>${t.docExpiry}</td><td>${badge(t.status)}</td></tr>`).join('');
+  document.getElementById('assignmentsBody').innerHTML = db.assignments.map(a=>`<tr><td>${a.time}</td><td>${db.tractors.find(x=>x.id===a.tractorId)?.code||'-'}</td><td>${db.trailers.find(x=>x.id===a.trailerId)?.code||'-'}</td><td>${db.drivers.find(x=>x.id===a.driverId)?.name||'-'}</td><td>${a.odometer}</td><td>${a.location}</td><td>${a.active?'مربوط':'مفكوك'}</td><td>${a.active?`<button type="button" class="secondary sm" onclick="detachAssignment('${a.id}')">فك</button>`:'-'}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">لا توجد حركات ربط.</td></tr>';
+
+  fillSelect('assignTractor', db.tractors, x=>`${x.code} - ${x.plate}`);
+  fillSelect('assignTrailer', db.trailers, x=>`${x.code} - ${x.type}`);
+  fillSelect('assignDriver', db.drivers, x=>`${x.code} - ${x.name}`);
+  fillSelect('tripCustomer', db.customers, x=>`${x.code} - ${x.name}`);
+  fillSelect('tripTractor', db.tractors, x=>`${x.code} - ${x.plate}`);
+  fillSelect('tripTrailer', db.trailers, x=>`${x.code} - ${x.type}`);
+  fillSelect('tripDriver', db.drivers, x=>`${x.code} - ${x.name}`);
+  fillSelect('expTrip', db.trips, x=>x.code);
+  fillSelect('invTrip', db.trips, x=>x.code);
+  fillSelect('fuelTrip', db.trips, x=>x.code);
+  fillSelect('recInv', db.invoices, x=>`${x.invNo} (متبقي ${(x.total-x.paid).toFixed(0)})`);
+
+  document.getElementById('tripsBody').innerHTML = db.trips.map(t=>`<tr><td>${t.code}</td><td>${db.customers.find(x=>x.id===t.customerId)?.name||'-'}</td><td>${t.route}</td><td>${db.tractors.find(x=>x.id===t.tractorId)?.code||'-'}</td><td>${t.startDate}</td><td>${t.revenue} ${t.currency}</td><td>${t.budget}</td><td>${badge(t.status)}</td><td class="flex-row">${t.status==='محجوز'?`<button type="button" class="sm" onclick="setTripStatus('${t.id}','في رحلة')">بدء</button>`:''}${t.status==='في رحلة'?`<button type="button" class="sm accent" onclick="setTripStatus('${t.id}','منتهية')">إنهاء</button>`:''}${!['منتهية','ملغاة'].includes(t.status)?`<button type="button" class="sm danger" onclick="setTripStatus('${t.id}','ملغاة')">إلغاء</button>`:''}</td></tr>`).join('') || '<tr><td colspan="9" class="muted">لا توجد رحلات.</td></tr>';
+  document.getElementById('expensesBody').innerHTML = db.expenses.map(e=>`<tr><td>${db.trips.find(x=>x.id===e.tripId)?.code||'-'}</td><td>${e.leg||'-'}</td><td>${e.category}</td><td>${e.amount}</td><td>${e.currency}</td><td>${e.egp.toFixed(2)}</td><td>${e.source}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">لا توجد مصروفات.</td></tr>';
+  document.getElementById('settlementsBody').innerHTML = db.settlements.map(s=>`<tr><td>${db.trips.find(x=>x.id===s.tripId)?.code||'-'}</td><td>${db.drivers.find(x=>x.id===s.driverId)?.name||'-'}</td><td>${s.advance}</td><td>${s.spentFromAdvance.toFixed(2)}</td><td>${(s.advance-s.spentFromAdvance).toFixed(2)}</td><td>${s.settled?'مسواة':'مفتوحة'}</td><td>${!s.settled?`<button type="button" class="sm" onclick="settleAdvance('${s.id}')">تسوية</button>`:'-'}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">لا توجد عهد.</td></tr>';
+  document.getElementById('invoicesBody').innerHTML = db.invoices.map(i=>`<tr><td>${i.invNo}</td><td>${db.trips.find(x=>x.id===i.tripId)?.code||'-'}</td><td>${db.customers.find(x=>x.id===i.customerId)?.name||'-'}</td><td>${i.total.toFixed(2)}</td><td>${i.paid.toFixed(2)}</td><td>${Math.max(0,i.total-i.paid).toFixed(2)}</td><td>${i.dueDate}</td><td>${badge(i.status)}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">لا توجد فواتير.</td></tr>';
+  document.getElementById('maintBody').innerHTML = db.maintenance.map(m=>`<tr><td>${m.assetCode}</td><td>${m.kind}</td><td>${m.cost}</td><td>${m.downtime}</td><td>${m.desc||'-'}</td><td>${m.open?'مفتوح':'مغلق'}</td><td>${m.open?`<button type="button" class="sm" onclick="closeMaintenance('${m.id}')">إغلاق</button>`:'-'}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">لا توجد صيانة.</td></tr>';
+  document.getElementById('fuelBody').innerHTML = db.fuel.map(f=>`<tr><td>${db.trips.find(x=>x.id===f.tripId)?.code||'-'}</td><td>${f.liters}</td><td>${f.price}</td><td>${f.total.toFixed(2)}</td><td>${f.odo}</td><td>${f.station||'-'}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">لا يوجد وقود.</td></tr>';
+  document.getElementById('ratesBar').innerHTML = Object.entries(db.rates).map(([k,v])=>`<label>${k}=EGP <input type="number" step="0.0001" value="${v}" style="width:90px" onchange="updateRate('${k}',this.value)" /></label>`).join('');
+  document.getElementById('journalBody').innerHTML = db.journal.map(j=>`<tr><td>${j.date}</td><td>${j.ref}</td><td>${j.desc}</td><td>${j.debit}</td><td>${j.credit}</td><td>${j.user}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">لا توجد قيود.</td></tr>';
+  document.getElementById('auditBody').innerHTML = db.audit.map(a=>`<tr><td>${a.time}</td><td>${a.role}</td><td>${a.action}</td><td>${a.details}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">لا توجد سجلات.</td></tr>';
+}
+
+function downloadBlob(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+}
+document.getElementById('btnExportJson').addEventListener('click', () => {
+  downloadBlob(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}), 'green_amazon_backup.json');
+});
+document.getElementById('importJsonInput').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { db = { ...SEED, ...JSON.parse(r.result) }; saveDB(); } catch { alert('ملف غير صالح'); } };
+  r.readAsText(f);
+});
+document.getElementById('btnExportCsv').addEventListener('click', () => {
+  const rows = [['الرحلة','العميل','المسار','الحالة','الإيراد_EGP','المصروفات_EGP','الربح_EGP']];
+  db.trips.forEach(t => {
+    const c = db.customers.find(x=>x.id===t.customerId)?.name||'';
+    const e = tripExp(t.id);
+    rows.push([t.code,c,t.route,t.status,t.revenueEGP.toFixed(2),e.toFixed(2),(t.revenueEGP-e).toFixed(2)]);
+  });
+  const csv = '\uFEFF' + rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8;'}), 'green_amazon_report.csv');
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  if (!confirm('إعادة تهيئة البيانات؟')) return;
+  db = JSON.parse(JSON.stringify(SEED)); saveDB();
+});
+
+renderAll();
+</script>
 </body>
 </html>
